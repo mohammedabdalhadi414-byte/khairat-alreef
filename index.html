@@ -1,0 +1,598 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خيرات الريف | منتجات ريفية طبيعية 100%</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #faf8f5;
+      color: #1f2937;
+      scroll-behavior: smooth;
+    }
+    .hero-pattern {
+      background-color: #1b4332;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .product-card:hover .product-emoji {
+      transform: scale(1.12) rotate(3deg);
+    }
+    .product-emoji {
+      transition: transform 0.3s ease;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1ede6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2d6a4f;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- الشعار -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-700 to-emerald-900 flex items-center justify-center text-2xl shadow-md group-hover:scale-105 transition">
+          🌾
+        </div>
+        <div>
+          <span class="text-2xl font-black text-emerald-900 tracking-tight block leading-none">خيرات الريف</span>
+          <span class="text-xs font-semibold text-amber-700">من المزرعة إلى مائدتك مباشرة</span>
+        </div>
+      </a>
+
+      <!-- روابط التنقل -->
+      <nav class="hidden md:flex items-center gap-8 font-bold text-gray-700">
+        <a href="#home" class="hover:text-emerald-700 transition">الرئيسية</a>
+        <a href="#features" class="hover:text-emerald-700 transition">لماذا خيرات الريف؟</a>
+        <a href="#products" class="hover:text-emerald-700 transition">منتجاتنا</a>
+        <a href="#about" class="hover:text-emerald-700 transition">قصتنا</a>
+      </nav>
+
+      <!-- زر سلة التسوق -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2.5 rounded-xl font-bold shadow-sm transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline">السلة</span>
+          <span id="cart-badge" class="bg-amber-400 text-emerald-950 text-xs font-black px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الترحيبي (Hero) -->
+  <section id="home" class="hero-pattern text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6 text-center md:text-right">
+        <div class="inline-flex items-center gap-2 bg-emerald-800/80 border border-emerald-600/50 px-4 py-1.5 rounded-full text-amber-300 text-sm font-bold">
+          <span>🌿</span>
+          <span>طبيعي 100% بدون أي مواد حافظة أو إضافات</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight">
+          طعم الريف الأصيل <br/>
+          <span class="text-amber-400">بكل بركته ونقائه</span>
+        </h1>
+        <p class="text-emerald-100 text-lg sm:text-xl leading-relaxed max-w-xl mx-auto md:mx-0">
+          ننتقي لك أجود السمن البلدي، عسل النحل الجبلي، الأجبان الريفية الطازجة، والمخبوزات الفلاحي المعدة بأيدي أمهر الأسر المنتجة في الريف المصري.
+        </p>
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
+          <a href="#products" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black px-8 py-4 rounded-2xl text-lg shadow-lg transition transform hover:-translate-y-0.5">
+            تصفح المنتجات الآن
+          </a>
+          <a href="#features" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-6 py-4 rounded-2xl text-lg transition">
+            اعرف المزيد عنا
+          </a>
+        </div>
+      </div>
+
+      <!-- بطاقة عرض مرئية -->
+      <div class="relative">
+        <div class="bg-gradient-to-tr from-amber-500/20 to-emerald-400/20 rounded-3xl p-6 sm:p-8 border border-white/15 backdrop-blur-sm shadow-2xl">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-white/10 rounded-2xl p-5 text-center border border-white/10">
+              <div class="text-5xl mb-3">🍯</div>
+              <h3 class="font-bold text-lg text-amber-300">عسل نحل جبلي</h3>
+              <p class="text-xs text-emerald-100 mt-1">قطفة أولى خام 100%</p>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-5 text-center border border-white/10">
+              <div class="text-5xl mb-3">🧈</div>
+              <h3 class="font-bold text-lg text-amber-300">سمن بلدي بقري</h3>
+              <p class="text-xs text-emerald-100 mt-1">مرمّل ورائحة لا تقاوم</p>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-5 text-center border border-white/10">
+              <div class="text-5xl mb-3">🧀</div>
+              <h3 class="font-bold text-lg text-amber-300">جبنة قريش طازجة</h3>
+              <p class="text-xs text-emerald-100 mt-1">من حليب جاموسي صافي</p>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-5 text-center border border-white/10">
+              <div class="text-5xl mb-3">🫓</div>
+              <h3 class="font-bold text-lg text-amber-300">فطير مشلتت فلاحي</h3>
+              <p class="text-xs text-emerald-100 mt-1">مخبوز بالسمن البلدي</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- مميزات خيرات الريف -->
+  <section id="features" class="py-16 bg-white border-b border-amber-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-[#faf8f5] border border-amber-100 flex items-start gap-4">
+          <div class="text-3xl bg-emerald-100 w-14 h-14 rounded-2xl flex items-center justify-center shrink-0">🌱</div>
+          <div>
+            <h3 class="font-extrabold text-lg text-emerald-950">طبيعي 100%</h3>
+            <p class="text-sm text-gray-600 mt-1">خالي تمامًا من الزيوت المهدرجة أو المواد الحافظة الصناعية.</p>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#faf8f5] border border-amber-100 flex items-start gap-4">
+          <div class="text-3xl bg-amber-100 w-14 h-14 rounded-2xl flex items-center justify-center shrink-0">🚜</div>
+          <div>
+            <h3 class="font-extrabold text-lg text-emerald-950">من المصدر مباشرة</h3>
+            <p class="text-sm text-gray-600 mt-1">نجمع منتجاتنا يوميًا من مزارع ومناحل موثوقة في قلب الريف.</p>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#faf8f5] border border-amber-100 flex items-start gap-4">
+          <div class="text-3xl bg-emerald-100 w-14 h-14 rounded-2xl flex items-center justify-center shrink-0">❄️</div>
+          <div>
+            <h3 class="font-extrabold text-lg text-emerald-950">تغليف وتبريد آمن</h3>
+            <p class="text-sm text-gray-600 mt-1">عبوات محكمة الغلق تحافظ على الطزاجة والنكهة حتى باب منزلك.</p>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#faf8f5] border border-amber-100 flex items-start gap-4">
+          <div class="text-3xl bg-amber-100 w-14 h-14 rounded-2xl flex items-center justify-center shrink-0">🤝</div>
+          <div>
+            <h3 class="font-extrabold text-lg text-emerald-950">ضمان الاسترجاع</h3>
+            <p class="text-sm text-gray-600 mt-1">إذا لم ينل المنتج إعجابك لأي سبب، يمكنك استرجاعه فورًا.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المنتجات -->
+  <section id="products" class="py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-amber-700 font-bold text-sm tracking-wider">تشكيلة مختارة بعناية</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-emerald-950 mt-1">منتجات خيرات الريف</h2>
+        <p class="text-gray-600 mt-3">اختر ما تفضله من خيرات الطبيعة وأضفه إلى سلتك بضغطة زر واحدة</p>
+      </div>
+
+      <!-- شريط البحث والتصفية -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 bg-white p-4 rounded-2xl shadow-sm border border-amber-100">
+        <!-- أزرار الأقسام -->
+        <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2">
+          <button onclick="filterCategory('all')" class="cat-btn active bg-emerald-800 text-white px-4 py-2 rounded-xl font-bold text-sm transition cursor-pointer" data-cat="all">الكل</button>
+          <button onclick="filterCategory('dairy')" class="cat-btn bg-gray-100 hover:bg-emerald-50 text-gray-700 px-4 py-2 rounded-xl font-bold text-sm transition cursor-pointer" data-cat="dairy">ألبان وسمن</button>
+          <button onclick="filterCategory('honey')" class="cat-btn bg-gray-100 hover:bg-emerald-50 text-gray-700 px-4 py-2 rounded-xl font-bold text-sm transition cursor-pointer" data-cat="honey">عسل ومربات</button>
+          <button onclick="filterCategory('bakery')" class="cat-btn bg-gray-100 hover:bg-emerald-50 text-gray-700 px-4 py-2 rounded-xl font-bold text-sm transition cursor-pointer" data-cat="bakery">مخبوزات ريفية</button>
+          <button onclick="filterCategory('oils')" class="cat-btn bg-gray-100 hover:bg-emerald-50 text-gray-700 px-4 py-2 rounded-xl font-bold text-sm transition cursor-pointer" data-cat="oils">زيوت وزيتون</button>
+        </div>
+
+        <!-- حقل البحث -->
+        <div class="relative w-full md:w-72">
+          <input type="text" id="search-input" oninput="renderProducts()" placeholder="ابحث عن منتج (سمن، عسل، فطير...)" class="w-full bg-[#faf8f5] border border-gray-200 rounded-xl py-2.5 pr-10 pl-4 text-sm focus:outline-none focus:border-emerald-700" />
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 absolute right-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- شبكة المنتجات -->
+      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- يتم تعبئة المنتجات تلقائيًا عبر JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم قصتنا -->
+  <section id="about" class="py-16 bg-emerald-900 text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <div class="text-4xl">🏡</div>
+      <h2 class="text-3xl sm:text-4xl font-black">حكاية خيرات الريف</h2>
+      <p class="text-emerald-100 text-lg leading-relaxed max-w-3xl mx-auto">
+        بدأت فكرة <strong class="text-amber-400">خيرات الريف</strong> من شغفنا بإعادة المذاق الحقيقي للطعام الصحي الذي تربينا عليه. نتعاون مباشرة مع الفلاحين والأسر المنتجة في القرى المصرية لدعم الإنتاج المحلي وتوصيل منتجات طازجة ونقية إليك دون وسطاء، مع الحفاظ على أعلى معايير الجودة والنظافة.
+      </p>
+    </div>
+  </section>
+
+  <!-- التذييل (Footer) -->
+  <footer class="bg-emerald-950 text-emerald-200 py-12 border-t border-emerald-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-2 text-white font-black text-2xl mb-3">
+          <span>🌾</span>
+          <span>خيرات الريف</span>
+        </div>
+        <p class="text-sm text-emerald-300 leading-relaxed">
+          وجهتك الأولى للمنتجات الريفية والطبيعية الأصيلة. جودة مضمونة وطعم يأخذك إلى قلب الطبيعة.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-lg mb-3">روابط سريعة</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#home" class="hover:text-amber-400 transition">الرئيسية</a></li>
+          <li><a href="#products" class="hover:text-amber-400 transition">جميع المنتجات</a></li>
+          <li><a href="#features" class="hover:text-amber-400 transition">ضمان الجودة</a></li>
+          <li><a href="#about" class="hover:text-amber-400 transition">من نحن</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-lg mb-3">تواصل معنا</h4>
+        <ul class="space-y-2 text-sm text-emerald-300">
+          <li>📞 خدمة العملاء: 01000000000</li>
+          <li>📍 التوصيل متاح لجميع المحافظات</li>
+          <li>🕒 يوميًا من 9 صباحًا حتى 11 مساءً</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-emerald-900 text-center text-xs text-emerald-400">
+      جميع الحقوق محفوظة © 2026 متجر خيرات الريف
+    </div>
+  </footer>
+
+  <!-- القائمة الجانبية لسلة التسوق -->
+  <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b border-gray-100 flex items-center justify-between bg-emerald-900 text-white">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🧺</span>
+        <h3 class="text-xl font-black">سلة المشتريات</h3>
+      </div>
+      <button onclick="toggleCart()" class="p-2 hover:bg-white/10 rounded-xl transition cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <!-- محتوى السلة -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- يتم تعبئتها عبر JS -->
+    </div>
+
+    <!-- ملخص السلة وزر الطلب -->
+    <div class="p-6 border-t border-gray-200 bg-[#faf8f5] space-y-4">
+      <div class="flex items-center justify-between text-lg font-black text-emerald-950">
+        <span>الإجمالي الكلي:</span>
+        <span id="cart-total">0 ج.م</span>
+      </div>
+      <button id="checkout-btn" onclick="openCheckoutModal()" class="w-full bg-emerald-800 hover:bg-emerald-900 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-black py-3.5 rounded-xl shadow-md transition cursor-pointer">
+        إتمام الطلب الآن
+      </button>
+    </div>
+  </aside>
+
+  <!-- نافذة إتمام الطلب (Checkout Modal) -->
+  <div id="checkout-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeCheckoutModal()" class="absolute top-5 left-5 text-gray-400 hover:text-gray-700 text-xl font-bold cursor-pointer">✕</button>
+      
+      <div id="checkout-form-container">
+        <div class="text-center mb-6">
+          <span class="text-4xl">🚚</span>
+          <h3 class="text-2xl font-black text-emerald-950 mt-2">بيانات التوصيل</h3>
+          <p class="text-sm text-gray-500">الدفع نقدًا عند الاستلام بعد معاينة الطلب</p>
+        </div>
+
+        <form onsubmit="submitOrder(event)" class="space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">الاسم بالكامل</label>
+            <input type="text" required placeholder="أدخل اسمك الثلاثي" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emerald-700" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">رقم الهاتف (واتساب)</label>
+            <input type="tel" required placeholder="01xxxxxxxxx" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emerald-700" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1">العنوان بالتفصيل</label>
+            <textarea required rows="2" placeholder="المحافظة - المدينة - اسم الشارع ورقم العقار" class="w-full border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emerald-700"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black py-3.5 rounded-xl text-lg shadow-md transition cursor-pointer">
+            تأكيد الطلب
+          </button>
+        </form>
+      </div>
+
+      <!-- رسالة نجاح الطلب -->
+      <div id="order-success" class="hidden text-center py-6 space-y-4">
+        <div class="w-20 h-20 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-4xl mx-auto">✓</div>
+        <h3 class="text-2xl font-black text-emerald-950">تم استلام طلبك بنجاح!</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          شكرًا لثقتك في <strong>خيرات الريف</strong>. سيتواصل معك فريقنا هاتفيًا خلال دقائق لتأكيد موعد التوصيل.
+        </p>
+        <button onclick="closeCheckoutModal()" class="bg-emerald-800 text-white font-bold px-8 py-3 rounded-xl hover:bg-emerald-900 transition cursor-pointer">
+          العودة للمتجر
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار إضافة للسلة -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-emerald-900 text-white px-5 py-3 rounded-2xl shadow-xl font-bold text-sm flex items-center gap-2 transform translate-y-24 opacity-0 transition-all duration-300 z-50">
+    <span>✅</span>
+    <span id="toast-msg">تمت الإضافة إلى السلة</span>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "سمن بلدي جاموسي صافي",
+        category: "dairy",
+        weight: "برطمان 1 كجم",
+        price: 340,
+        emoji: "🧈",
+        badge: "الأكثر مبيعًا",
+        desc: "سمن بلدي طبيعي 100% مرمل ومطبوخ على نار هادئة بطعم ورائحة الريف الأصيل."
+      },
+      {
+        id: 2,
+        name: "عسل نحل سدر جبلي خام",
+        category: "honey",
+        weight: "برطمان 1 كجم",
+        price: 380,
+        emoji: "🍯",
+        badge: "قطفة أولى",
+        desc: "عسل نحل طبيعي غير مبستر غني بالفوائد الغذائية ومفحوص معمليًا لضمان النقاء."
+      },
+      {
+        id: 3,
+        name: "فطير مشلتت فلاحي بالسمن البلدي",
+        category: "bakery",
+        weight: "فطيرة كبيرة 900 جم",
+        price: 145,
+        emoji: "🫓",
+        badge: "طازج يوميًا",
+        desc: "فطير مورق ومخبوز في الفرن البلدي بالسمن الطبيعي 100% يقدم ساخنًا."
+      },
+      {
+        id: 4,
+        name: "جبنة قريش فلاحي طازجة",
+        category: "dairy",
+        weight: "علبة 1 كجم",
+        price: 95,
+        emoji: "🧀",
+        badge: "قليلة الملح",
+        desc: "مصنوعة من الحليب الجاموسي الطازج منزوع الدسم جزئيًا، مثالية للإفطار الصحي."
+      },
+      {
+        id: 5,
+        name: "زيت زيتون بكر ممتاز عصرة أولى",
+        category: "oils",
+        weight: "زجاجة 750 مل",
+        price: 290,
+        emoji: "🫒",
+        badge: "عصر على البارد",
+        desc: "زيت زيتون طبيعي من أجود مزارع الزيتون، حموضة أقل من 0.5% ونكهة غنية."
+      },
+      {
+        id: 6,
+        name: "عسل أسود قصب طبيعي + طحينة سمسم",
+        category: "honey",
+        weight: "عرض عبوتين 1.5 كجم",
+        price: 130,
+        emoji: "🏺",
+        badge: "عرض التوفير",
+        desc: "عسل قصب صعيدي ثقيل القوام مع طحينة سمسم بلدي محمص مطحونة على الحجر."
+      },
+      {
+        id: 7,
+        name: "قشطة بلدي طازجة",
+        category: "dairy",
+        weight: "علبة 500 جم",
+        price: 120,
+        emoji: "🥛",
+        badge: "طازجة",
+        desc: "قشطة حليب جاموسي طبيعية دسمة وناعمة، مثالية مع العسل والفطير المشلتت."
+      },
+      {
+        id: 8,
+        name: "رقاق فلاحي ناشف باللبن",
+        category: "bakery",
+        weight: "عبوة 1 كجم",
+        price: 85,
+        emoji: "🥖",
+        badge: "شغل بيتي",
+        desc: "رقاق رقيق ومقرمش مخبوز بعناية من أجود أنواع الدقيق الفاخر والحليب الطبيعي."
+      }
+    ];
+
+    let currentCategory = 'all';
+    let cart = [];
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+
+      const filtered = products.filter(p => {
+        const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+        const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-amber-100">
+            <div class="text-5xl mb-3">🔍</div>
+            <h3 class="text-xl font-bold text-gray-800">لا توجد منتجات مطابقة لبحثك</h3>
+            <p class="text-gray-500 text-sm mt-1">جرب البحث بكلمة أخرى أو تصفح جميع الأقسام</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => `
+        <div class="product-card bg-white rounded-3xl border border-amber-100/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="relative bg-gradient-to-b from-amber-50/70 to-[#faf8f5] h-44 flex items-center justify-center">
+              <span class="absolute top-3 right-3 bg-emerald-800 text-white text-xs font-bold px-3 py-1 rounded-full">
+                ${product.badge}
+              </span>
+              <div class="product-emoji text-7xl select-none">${product.emoji}</div>
+            </div>
+            <div class="p-5">
+              <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">${product.weight}</span>
+              <h3 class="text-lg font-extrabold text-emerald-950 mt-2.5 leading-snug">${product.name}</h3>
+              <p class="text-gray-500 text-xs mt-2 leading-relaxed">${product.desc}</p>
+            </div>
+          </div>
+
+          <div class="p-5 pt-0 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-xl font-black text-emerald-900">${product.price}</span>
+              <span class="text-xs font-bold text-gray-500">ج.م</span>
+            </div>
+            <button onclick="addToCart(${product.id})" class="bg-emerald-800 hover:bg-emerald-900 active:scale-95 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+              <span>+</span>
+              <span>أضف للسلة</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn active bg-emerald-800 text-white px-4 py-2 rounded-xl font-bold text-sm transition cursor-pointer';
+        } else {
+          btn.className = 'cat-btn bg-gray-100 hover:bg-emerald-50 text-gray-700 px-4 py-2 rounded-xl font-bold text-sm transition cursor-pointer';
+        }
+      });
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`تمت إضافة "${product.name}" إلى السلة`);
+    }
+
+    function changeQty(id, delta) {
+      const index = cart.findIndex(item => item.id === id);
+      if (index === -1) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const itemsContainer = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = `${totalPrice} ج.م`;
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <div class="text-6xl">🧺</div>
+            <h4 class="font-bold text-gray-700 text-lg">سلة المشتريات فارغة</h4>
+            <p class="text-gray-400 text-sm">أضف بعض المنتجات الريفية الطازجة لتبدأ طلبك</p>
+          </div>
+        `;
+        return;
+      }
+
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 bg-[#faf8f5] p-3.5 rounded-2xl border border-amber-100">
+          <div class="flex items-center gap-3">
+            <div class="text-3xl bg-white w-12 h-12 rounded-xl flex items-center justify-center shadow-xs">${item.emoji}</div>
+            <div>
+              <h4 class="font-bold text-sm text-emerald-950">${item.name}</h4>
+              <span class="text-xs font-bold text-amber-700">${item.price} ج.م</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-2 py-1">
+            <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 font-black text-emerald-800 hover:bg-emerald-50 rounded cursor-pointer">+</button>
+            <span class="font-bold text-sm w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 font-black text-red-600 hover:bg-red-50 rounded cursor-pointer">-</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart() {
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('cart-overlay');
+      const isClosed = drawer.classList.contains('-translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function openCheckoutModal() {
+      toggleCart();
+      document.getElementById('checkout-form-container').classList.remove('hidden');
+      document.getElementById('order-success').classList.add('hidden');
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      cart = [];
+      updateCartUI();
+      document.getElementById('checkout-form-container').classList.add('hidden');
+      document.getElementById('order-success').classList.remove('hidden');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2500);
+    }
+
+    // تشغيل العرض الأولي
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
